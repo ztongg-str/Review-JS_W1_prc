@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input
+      type="text"
+      name="search-input"
+      id="search-input"
+      placeholder="Search item..."
+    />
+    <ul id="items-list"></ul>
+
+    <script>
+      const itemEle = document.getElementById("items-list");
+      const inputEle = document.getElementById("search-input");
+
+      let items = ["Book", "Pen", "Pencil", "Paper", "Backpack"];
+
+      function render(filterText) {
+        itemEle.innerHTML = "";
+
+        //filter the items(arrays)
+        // includes() is use to check if the text exist, and remove unwanted text
+        // toLowerCase() if i want it to be case Insensitive
+        const filterItem = items.filter((item) =>
+          item.toLowerCase().includes(filterText.toLowerCase()),
+        );
+
+        //Display the item
+        //foreach() is use to loop in items(array)
+        filterItem.forEach((item) => {
+          const list = document.createElement("li");
+          list.textContent = item;
+          itemEle.appendChild(list);
+        });
+      }
+
+      inputEle.addEventListener("input", () => {
+        render(inputEle.value);
+      });
+
+      //   inputEle.addEventListener("keyup", (event) => {
+      //     console.log(event.key);
+      //     render(inputEle.value);
+      //   });
+    </script>
+  </body>
+</html>

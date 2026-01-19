@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="fruit-list">
+        <li>tong</li>
+        <li>tong tong</li>
+    </ul>
+
+    <script>
+        const fruitListEle = document.getElementById('fruit-list')
+
+        let fruits = ["Apple", "Banana", "Orange", "Mango"]
+
+        const renderFruits = function(event){
+            fruitListEle.innerHTML = '' // clear the previous name in the ul
+            
+            for ( let i = 0; i < fruits.length; i++){
+                const list = document.createElement('li')
+                list.textContent = fruits[i]
+                fruitListEle.appendChild(list)
+            }
+
+        }
+        // call the function to create list of fruits
+        renderFruits()
+    </script>
+</body>
+</html>

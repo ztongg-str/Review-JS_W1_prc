@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="tasks-container"></div>
+
+    <script>
+        const taskEle = document.getElementById('tasks-container')
+        let tasks = [
+            { title: "Do Homework", isUrgent: true},
+            { title: "Wash dishes", isUrgent: false}
+        ]
+
+        const renderTasks = function(event){
+            taskEle.innerHTML = ''
+            for (task of tasks){
+                const list = document.createElement('div')
+                list.textContent = task.title
+                // if (task.isUrgent === true){
+                //     list.style.backgroundColor = 'red'
+                // } else {
+                //     list.style.backgroundColor = 'gray'
+                // }
+                // Refine method
+                list.style.backgroundColor = task.isUrgent? 'red' : 'gray'
+                taskEle.appendChild(list)
+            }
+        }
+
+        renderTasks()
+    </script>
+</body>
+</html>

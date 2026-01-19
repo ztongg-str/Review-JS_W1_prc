@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="room" style="width: 200px; height: 200px; border: 1px solid black; background-color: white;">
+
+    </div>
+    <button id="switch-btn">Light Switch</button>
+    <p id="status-text">Light are On</p>
+
+    <script>
+        const roomEle = document.getElementById('room') 
+        const switchBtn = document.getElementById('switch-btn') 
+        const statusEle = document.getElementById('status-text') 
+
+        let isLightOn = true;
+
+        const render = function(event){
+            isLightOn = !isLightOn
+            if (isLightOn){
+                roomEle.style.backgroundColor = "white"
+                statusEle.textContent = "Light are ON"
+                
+            } else {
+                roomEle.style.backgroundColor = "black"
+                statusEle.textContent = "Light are OFF"
+                
+            }
+        }
+
+        switchBtn.addEventListener("click", render)
+    </script>
+</body>
+</html>
